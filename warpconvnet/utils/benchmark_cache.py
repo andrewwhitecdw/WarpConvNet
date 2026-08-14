@@ -510,7 +510,7 @@ class GenericBenchmarkCache(Generic[K, V]):
 
     - Thread-safe updates with a background saver on rank 0
     - Atomic writes using a temporary file rename
-    - File format kept separate from sparse conv cache: benchmark_cache_generic.pkl
+    - File format kept separate from sparse conv cache: benchmark_cache_generic.msgpack
 
     Stored file schema (v3.0):
         {
