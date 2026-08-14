@@ -9,6 +9,7 @@ import threading
 import time
 import atexit
 import enum
+from collections.abc import Hashable
 from pathlib import Path
 from typing import (
     Dict,
@@ -1188,6 +1189,10 @@ def make_autotuned_op(
 
     def _op(*args: Any, **kwargs: Any) -> Any:
         key = key_fn(*args, **kwargs)
+        if not isinstance(key, Hashable):
+            raise TypeError(
+                f"key_fn must return a hashable key for namespace '{namespace}', got {type(key).__name__}"
+            )
 
         # Read the latest namespace map from disk for cross-process coherence
         ns_map = cache.get_namespace(namespace)
