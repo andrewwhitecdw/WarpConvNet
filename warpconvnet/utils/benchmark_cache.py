@@ -54,9 +54,9 @@ _FILE_LOCK_TIMEOUT_S = 10.0
 
 def _int_sequence_hash(arr: Sequence[int]) -> int:  # noqa: F821
     """Hash a sequence of ints into a single 32‑bit value."""
-    x = hash(arr[0])
-    for i in range(1, len(arr)):
-        x = (x * 31 + hash(arr[i])) & 0xFFFFFFFF  # Keep it within 32-bit range
+    x = 0
+    for v in arr:
+        x = (x * 31 + hash(v)) & 0xFFFFFFFF  # Keep it within 32-bit range
     return x
 
 
